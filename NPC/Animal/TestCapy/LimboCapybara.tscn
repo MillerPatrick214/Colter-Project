@@ -1,4 +1,4 @@
-[gd_scene load_steps=67 format=4 uid="uid://ccdcdhajuhd2u"]
+[gd_scene load_steps=68 format=4 uid="uid://ccdcdhajuhd2u"]
 
 [ext_resource type="Script" uid="uid://4maudm0vv1v6" path="res://NPC/Animal/TestCapy/Animal.cs" id="1_g31wg"]
 [ext_resource type="Script" uid="uid://cqrw5upcngp2a" path="res://ai/tasks/MoveHerd.cs" id="2_2e18s"]
@@ -68,13 +68,90 @@ custom_name = "CheckTrapped"
 children = [SubResource("BTCheckVar_fh0d5"), SubResource("BTAction_mwh4g")]
 
 [sub_resource type="BBVariant" id="BBVariant_soyw4"]
-resource_name = "false"
-saved_value = false
+resource_name = "true"
+saved_value = true
 type = 1
 
 [sub_resource type="BTCheckVar" id="BTCheckVar_wq2j6"]
 variable = &"hasFocus"
 value = SubResource("BBVariant_soyw4")
+
+[sub_resource type="BTAction" id="BTAction_pdbq7"]
+script = ExtResource("2_sfyec")
+
+[sub_resource type="BBNode" id="BBNode_oi7ko"]
+resource_name = "AnimationPlayer"
+saved_value = NodePath("AnimationPlayer")
+
+[sub_resource type="BTStopAnimation" id="BTStopAnimation_n2b2d"]
+animation_player = SubResource("BBNode_oi7ko")
+
+[sub_resource type="BBVariant" id="BBVariant_3el5b"]
+resource_name = "true"
+saved_value = true
+type = 1
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_kixei"]
+variable = &"isHeadDown"
+value = SubResource("BBVariant_3el5b")
+
+[sub_resource type="BBNode" id="BBNode_xaeyr"]
+resource_name = "AnimationPlayer"
+saved_value = NodePath("AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_kclij"]
+await_completion = 1.0
+animation_player = SubResource("BBNode_xaeyr")
+animation_name = &"CapybaraAnimations/CapyHeadDown"
+speed = -2.0
+from_end = true
+
+[sub_resource type="BBVariant" id="BBVariant_4by81"]
+resource_name = "false"
+saved_value = false
+type = 1
+
+[sub_resource type="BTSetVar" id="BTSetVar_h7amd"]
+variable = &"isHeadDown"
+value = SubResource("BBVariant_4by81")
+
+[sub_resource type="BTSequence" id="BTSequence_1wk7a"]
+custom_name = "RaiseHead"
+children = [SubResource("BTCheckVar_kixei"), SubResource("BTPlayAnimation_kclij"), SubResource("BTSetVar_h7amd")]
+
+[sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_3xjxy"]
+children = [SubResource("BTSequence_1wk7a")]
+
+[sub_resource type="BTAction" id="BTAction_tdua7"]
+script = ExtResource("4_jtgjo")
+SusSpeed = 10
+UnusSpeed = 5
+
+[sub_resource type="BBNode" id="BBNode_a4b2c"]
+resource_name = "AnimationPlayer"
+saved_value = NodePath("AnimationPlayer")
+
+[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_v7fts"]
+animation_player = SubResource("BBNode_a4b2c")
+animation_name = &"CapybaraAnimations/CapyWalk"
+speed = 3.5
+
+[sub_resource type="BTAction" id="BTAction_qhqk1"]
+script = ExtResource("6_7jh8d")
+
+[sub_resource type="BTSequence" id="BTSequence_hy06h"]
+custom_name = "Flee"
+children = [SubResource("BTPlayAnimation_v7fts"), SubResource("BTAction_qhqk1")]
+
+[sub_resource type="BTSequence" id="BTSequence_hhm6l"]
+custom_name = "Alert"
+children = [SubResource("BTAction_pdbq7"), SubResource("BTStopAnimation_n2b2d"), SubResource("BTAlwaysSucceed_3xjxy"), SubResource("BTAction_tdua7"), SubResource("BTSequence_hy06h")]
+
+[sub_resource type="BTSelector" id="BTSelector_oi7ko"]
+children = [SubResource("BTSequence_hhm6l")]
+
+[sub_resource type="BTDynamicSequence" id="BTDynamicSequence_5l64u"]
+children = [SubResource("BTCheckVar_wq2j6"), SubResource("BTSelector_oi7ko")]
 
 [sub_resource type="BBNode" id="BBNode_43lu4"]
 resource_name = "AnimationPlayer"
@@ -131,81 +208,8 @@ script = ExtResource("2_2e18s")
 custom_name = "Graze"
 children = [SubResource("BTPlayAnimation_46k7a"), SubResource("BTSetVar_3787q"), SubResource("BTPlayAnimation_cilen"), SubResource("BTRandomWait_5xcoj"), SubResource("BTSetVar_4esuu"), SubResource("BTPlayAnimation_omy31"), SubResource("BTAction_04xvh")]
 
-[sub_resource type="BTDynamicSequence" id="BTDynamicSequence_5l64u"]
-children = [SubResource("BTCheckVar_wq2j6"), SubResource("BTSequence_8wbms")]
-
-[sub_resource type="BTAction" id="BTAction_pdbq7"]
-script = ExtResource("2_sfyec")
-
-[sub_resource type="BBVariant" id="BBVariant_3el5b"]
-resource_name = "true"
-saved_value = true
-type = 1
-
-[sub_resource type="BTCheckVar" id="BTCheckVar_kixei"]
-variable = &"isHeadDown"
-value = SubResource("BBVariant_3el5b")
-
-[sub_resource type="BBNode" id="BBNode_xaeyr"]
-resource_name = "AnimationPlayer"
-saved_value = NodePath("AnimationPlayer")
-
-[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_kclij"]
-await_completion = 1.0
-animation_player = SubResource("BBNode_xaeyr")
-animation_name = &"CapybaraAnimations/CapyHeadDown"
-speed = -2.0
-from_end = true
-
-[sub_resource type="BBVariant" id="BBVariant_4by81"]
-resource_name = "false"
-saved_value = false
-type = 1
-
-[sub_resource type="BTSetVar" id="BTSetVar_h7amd"]
-variable = &"isHeadDown"
-value = SubResource("BBVariant_4by81")
-
-[sub_resource type="BTSequence" id="BTSequence_1wk7a"]
-custom_name = "RaiseHead"
-children = [SubResource("BTCheckVar_kixei"), SubResource("BTPlayAnimation_kclij"), SubResource("BTSetVar_h7amd")]
-
-[sub_resource type="BTAlwaysSucceed" id="BTAlwaysSucceed_3xjxy"]
-children = [SubResource("BTSequence_1wk7a")]
-
-[sub_resource type="BTAction" id="BTAction_tdua7"]
-script = ExtResource("4_jtgjo")
-SusSpeed = 10
-UnusSpeed = 5
-
-[sub_resource type="BTInvert" id="BTInvert_jq63o"]
-children = [SubResource("BTAction_tdua7")]
-
-[sub_resource type="BTSequence" id="BTSequence_hhm6l"]
-custom_name = "Alert"
-children = [SubResource("BTAction_pdbq7"), SubResource("BTAlwaysSucceed_3xjxy"), SubResource("BTInvert_jq63o")]
-
-[sub_resource type="BBNode" id="BBNode_a4b2c"]
-resource_name = "AnimationPlayer"
-saved_value = NodePath("AnimationPlayer")
-
-[sub_resource type="BTPlayAnimation" id="BTPlayAnimation_v7fts"]
-animation_player = SubResource("BBNode_a4b2c")
-animation_name = &"CapybaraAnimations/CapyWalk"
-speed = 3.5
-
-[sub_resource type="BTAction" id="BTAction_qhqk1"]
-script = ExtResource("6_7jh8d")
-
-[sub_resource type="BTSequence" id="BTSequence_hy06h"]
-custom_name = "Flee"
-children = [SubResource("BTPlayAnimation_v7fts"), SubResource("BTAction_qhqk1")]
-
-[sub_resource type="BTSequence" id="BTSequence_lry8h"]
-children = [SubResource("BTDynamicSequence_5l64u"), SubResource("BTSequence_hhm6l"), SubResource("BTSequence_hy06h")]
-
 [sub_resource type="BTDynamicSelector" id="BTDynamicSelector_8656o"]
-children = [SubResource("BTSequence_ydvc2"), SubResource("BTSequence_lry8h")]
+children = [SubResource("BTSequence_ydvc2"), SubResource("BTDynamicSequence_5l64u"), SubResource("BTSequence_8wbms")]
 
 [sub_resource type="BehaviorTree" id="BehaviorTree_7ahmb"]
 blackboard_plan = SubResource("BlackboardPlan_oi7ko")

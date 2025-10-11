@@ -100,9 +100,10 @@ public partial class ConfirmThreat : BTAction
         GodotObject coll_object = agent.GetRayCollision();
 
         CharacterBody3D char_body = coll_object as CharacterBody3D;
-        
+        GD.PrintErr(char_body);
         if (char_body != null && char_body.IsInGroup("ThreatLevel3"))
         {
+            GD.PrintErr($"sussing up! {SusSpeed * (float)delta}");
             Susometer += SusSpeed * (float)delta;
         }
         else

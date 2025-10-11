@@ -77,6 +77,17 @@ offset_bottom = 57.0
 [node name="Skinning" parent="." instance=ExtResource("6_bderw")]
 unique_name_in_owner = true
 layout_mode = 1
+DistanceWeight = 100.0
+DeviationWeight = 100.0
+ReversalWeight = 100.0
+JitterWeight = 100.0
+PerfectScoreThreshold = 90.0
+GoodScoreThreshold = 70.0
+DecentScoreThreshold = 50.0
+PoorScoreThreshold = 30.0
+ShiteScoreThreshold = 10.0
+CutLengthRatio = 66.0
+Segments = 100.0
 
 [node name="PauseMenu" type="Control" parent="."]
 z_index = 5
@@ -116,12 +127,9 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Reloading" parent="." node_paths=PackedStringArray("BarrelOpening", "BarrelOpeningCollisionShape") instance=ExtResource("8_jtp4a")]
+[node name="Reloading" parent="." instance=ExtResource("8_jtp4a")]
 visible = false
 layout_mode = 1
-curr_text_size = Vector2(100, 400)
-BarrelOpening = NodePath("AspectRatioContainer/BarrelTextRect/BarrelOpening")
-BarrelOpeningCollisionShape = NodePath("AspectRatioContainer/BarrelTextRect/BarrelOpening/OpeningCollision")
 
 [node name="InputControl" type="Node" parent="."]
 script = ExtResource("9_hgomv")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=92 format=4 uid="uid://bfpqc085nfuwd"]
+[gd_scene load_steps=93 format=4 uid="uid://bfpqc085nfuwd"]
 
 [ext_resource type="Script" uid="uid://1x0k4jbqo0rm" path="res://UI/FreeRoamMainMenu.cs" id="1_0flwl"]
 [ext_resource type="PackedScene" uid="uid://c5ntwqe7kftaw" path="res://Items/Weapons/RangedWeapon/1813ArmyPistol/1813_army_pistol.tscn" id="1_kn0xp"]
@@ -25,8 +25,9 @@
 [ext_resource type="PackedScene" uid="uid://mkhbyhetuydg" path="res://Items/Weapons/RangedWeapon/1795 Musket/1795Musket.tscn" id="22_n6d3g"]
 [ext_resource type="PackedScene" uid="uid://ccdcdhajuhd2u" path="res://NPC/Animal/TestCapy/LimboCapybara.tscn" id="24_fn07u"]
 [ext_resource type="PackedScene" uid="uid://bvlxi6skdgcr2" path="res://Items/Weapons/Melee Weapon/EighteenTwelveCavSaber/EighteenTwelveCavSaber.tscn" id="25_gllke"]
-[ext_resource type="Texture2D" uid="uid://6r4fpw5c0flg" path="res://NPC/Animal/TestCapy/CapyBoy_capybara2_texture.png" id="26_ey8op"]
+[ext_resource type="Texture2D" uid="uid://6r4fpw5c0flg" path="res://NPC/Animal/TestCapy/CapyBoy_capybara2_texture.png" id="26_k7mwk"]
 [ext_resource type="Texture2D" uid="uid://cqodgtxh6kvr3" path="res://Items/Weapons/RangedWeapon/1795 Musket/1795MusketIcon.png" id="27_8nea2"]
+[ext_resource type="PackedScene" uid="uid://cjjpqy7hvjrvt" path="res://Items/Traps/Trap.tscn" id="28_k7mwk"]
 
 [sub_resource type="Resource" id="Resource_igd0h"]
 resource_local_to_scene = true
@@ -495,7 +496,7 @@ shader_parameter/wave_strength = 2.82
 [sub_resource type="BoxShape3D" id="BoxShape3D_hu8o2"]
 size = Vector3(1000, 100, 1000)
 
-[sub_resource type="Resource" id="Resource_g5mkw"]
+[sub_resource type="Resource" id="Resource_k7mwk"]
 resource_local_to_scene = true
 script = ExtResource("7_hip0k")
 SlotType = 2
@@ -518,7 +519,7 @@ script = ExtResource("7_hip0k")
 SlotType = 4
 Name = "Cavalry Saber"
 Description = "A cavalry saber. Of very little use for fur trappers due to its lack of versatillity as a tool. It excels at one task only -- killing"
-Texture = ExtResource("26_ey8op")
+Texture = ExtResource("26_k7mwk")
 Quantity = 1
 IsStackable = false
 CurrentStack = 1
@@ -534,16 +535,9 @@ script = ExtResource("1_0flwl")
 
 [node name="Cougar" parent="." instance=ExtResource("5_aoo2s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 0)
-isHerding = false
-SkinningScenePath = "res://Skinning/DeerSkinTest.tscn"
-SpeciesDiet = 0
-WalkSpeed = 5.0
-JumpVelocity = 4.5
-isDead = false
-IsInteractable = false
 
 [node name="Player" parent="." instance=ExtResource("2_aoo2s")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1, 10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.9395, 7.92498, 9.79392)
 
 [node name="1813ArmyPistol" parent="." instance=ExtResource("1_kn0xp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00582937, 2.99998, -60)
@@ -576,6 +570,7 @@ metadata/_edit_lock_ = true
 
 [node name="OccluderInstance3D" type="OccluderInstance3D" parent="NavigationRegion3D/Terrain3D"]
 occluder = SubResource("ArrayOccluder3D_ey8op")
+bake_simplification_distance = 0.56
 
 [node name="Water2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.83557, 0)
@@ -617,6 +612,7 @@ autoplay = true
 parameters/looping = true
 
 [node name="Area3D" type="Area3D" parent="Water2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0123096, -0.0763314, 0.0776138)
 gravity_space_override = 4
 gravity_point_center = Vector3(0, 1, 0)
 gravity_direction = Vector3(0, 1, 0)
@@ -631,15 +627,7 @@ shape = SubResource("BoxShape3D_hu8o2")
 [node name="1795Musket" parent="." instance=ExtResource("22_n6d3g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.42696, -61.8364)
 collision_layer = 1
-ADSRotation = Vector3(0, 0, 0)
-SwayFactor = 0.0
-DefaultPlayerPosition = Vector3(0, 0, 0)
-DefaultPlayerRotation = Vector3(0, 0, 0)
-DefaultNPCPosition = Vector3(0, 0, 0)
-DefaultNPCRotation = Vector3(0, 0, 0)
-IsInteractable = true
-ItemResource = SubResource("Resource_g5mkw")
-isHeld = false
+ItemResource = SubResource("Resource_k7mwk")
 
 [node name="PlayerStart" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.32922, 2.27596, -58.0737)
@@ -755,3 +743,6 @@ transform = Transform3D(-1, 0, -2.53518e-06, 0, 1, -6.21725e-15, 2.53518e-06, 0,
 
 [node name="LimboCapybara36" parent="." instance=ExtResource("24_fn07u")]
 transform = Transform3D(-1, 0, -2.53518e-06, 0, 1, -5.32907e-15, 2.53518e-06, 0, -1, 8.90364, 0.0519035, 25.3567)
+
+[node name="Trap" parent="." instance=ExtResource("28_k7mwk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.79273, -9.53674e-07, -19.486)
